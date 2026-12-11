@@ -96,6 +96,8 @@ To simulate a realistic forecasting scenario, the dataset is divided chronologic
 
 This approach allows models to learn from historical mortality patterns and be evaluated against more recent observations.
 
+The forecasting notebook also compares the same baselines and models on a reproducible stratified random split. It holds out the same number of ZIP-quarter rows and preserves the proportion of hotspot labels. Use this split as a diagnostic because its training and test rows span the same years and can share lagged information. Use the chronological split for the forecasting conclusions and quarterly hotspot capture.
+
 ### 4. Baseline Models
 
 Two baseline forecasting methods provide reference points for evaluating machine learning performance.
