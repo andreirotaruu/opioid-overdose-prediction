@@ -84,6 +84,8 @@ Historical mortality features are generated to capture temporal trends and seaso
 
 Lagged features are constructed using historical observations preceding the target quarter.
 
+The notebook also tests three feature groups: the previous quarter's total and year-over-year change across modeled ZIPs, each ZIP's expanding historical mean, and the previous quarter's deaths in modeled ZIPs with touching [2020 Census ZCTA boundaries](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2020.html). It freezes the ZIP list using data through 2022, selects added features on rolling forecasts in 2023, and compares them with the original features on 2024–2025. The Census boundary file is downloaded and cached on the first run.
+
 ### 3. Training and Testing Strategy
 
 To simulate a realistic forecasting scenario, the dataset is divided chronologically rather than randomly.
@@ -233,7 +235,7 @@ venv\Scripts\activate
 Install the required dependencies:
 
 ```bash
-pip install pandas numpy scikit-learn xgboost matplotlib seaborn jupyter
+pip install pandas numpy scikit-learn xgboost matplotlib seaborn geopandas jupyter
 ```
 
 ### Download the Dataset
