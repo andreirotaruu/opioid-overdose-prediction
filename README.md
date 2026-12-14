@@ -116,6 +116,10 @@ These baselines help determine whether more complex machine learning models prov
 
 ### 5. Machine Learning Models
 
+#### Clustering and Association Rules
+
+The forecasting notebook compares a K-means cluster average and a blend of 75% four-quarter average and 25% cluster average with the four-quarter baseline. It also mines Apriori rules linking combinations of past death counts to next-quarter hotspots. The notebook reports count errors for the clustering forecasts, hotspot capture and ROC-AUC for all methods, and support, confidence, and lift for the strongest rules. Each fit uses only quarters before the one being forecast. The implementation is in [`models/pattern_forecasts.py`](models/pattern_forecasts.py).
+
 #### Logistic Regression
 
 A classification model used to estimate the probability that a geographic area will become an opioid mortality hotspot.
